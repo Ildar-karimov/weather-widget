@@ -11,7 +11,10 @@ export const getCurrentCoordinates = (): Promise<ICoordinates> => {
       },
       (error) => {
         reject(error);
-      }
+      },
+      {
+        timeout: 8000,
+      },
     );
   })
 }
