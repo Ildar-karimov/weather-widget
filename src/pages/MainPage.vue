@@ -1,39 +1,33 @@
 <script setup lang="ts">
-import {onMounted, ref} from "vue";
-import {useCustomRouter} from "shared/routes/useCustomRouter";
-import {getCurrentCoordinates} from "shared/utils/location";
-import {IGeoShortData, IWeatherFullData} from "shared/types";
-import {getWeatherData} from "shared/api/services/weatherData";
-import {WeatherBlock} from "entities/weather";
+import {onMounted} from "vue";
+import {useWeatherStore, WeatherBlock} from "entities/weather";
+import useLocationStore from "../entities/location/model";
 
-const { navigateTo } = useCustomRouter();
-
-const weatherData = ref<IWeatherFullData>();
-const placeData = ref<IGeoShortData>();
+const { savedLocations, currentCoordinates, addLocation, updateCurrentCoordinates } = useLocationStore();
+const { getWeatherByCoord } = useWeatherStore();
 
 onMounted(async () => {
-  try {
-    const location = await getCurrentCoordinates();
-    const response = await getWeatherData(location);
-    weatherData.value = response.data;
-    placeData.value = {
-      ...location,
-      name: weatherData.value.name,
-      country: weatherData.value.sys.country,
-    };
-  } catch (error) {
-    console.error(error);
+  if (savedLocations?.value.length === 0) {
+    await updateCurrentCoordinates();
+    if (!currentCoordinates?.value) return;
+
+    const weatherData = await getWeatherByCoord(currentCoordinates.value.lat, currentCoordinates.value.lon);
+    addLocation({
+      lat: weatherData.coord.lat,
+      lon: weatherData.coord.lon,
+      name: weatherData.name,
+      country: weatherData.sys.country,
+    });
   }
 })
 </script>
 
 <template>
 <div class="ww-main-page">
-  <button type="button" @click="navigateTo('edit')">edit</button>
-  <WeatherBlock v-if="weatherData" :weather-data="weatherData" :place-data="placeData" />
+  <WeatherBlock
+    v-for="location in savedLocations"
+    :key="location.lat + location.lon"
+    :place-data="location"
+  />
 </div>
 </template>
-
-<style scoped>
-
-</style>

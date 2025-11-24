@@ -5,8 +5,8 @@ export const getCurrentCoordinates = (): Promise<ICoordinates> => {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         resolve({
-          lat: position.coords.latitude,
-          lon: position.coords.longitude,
+          lat: Number(position.coords.latitude.toFixed(3)),
+          lon: Number(position.coords.longitude.toFixed(3)),
         });
       },
       (error) => {
@@ -17,4 +17,18 @@ export const getCurrentCoordinates = (): Promise<ICoordinates> => {
       },
     );
   })
+}
+
+export const waitGeoPermissionDecision = async (): Promise<PermissionState> => {
+  const status = await navigator.permissions.query({name: 'geolocation'});
+
+  return new Promise((resolve) => {
+    if (status.state === 'prompt') {
+      status.onchange = () => {
+        resolve(status.state);
+      };
+    } else {
+      resolve(status.state);
+    }
+  });
 }

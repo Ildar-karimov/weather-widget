@@ -2,7 +2,7 @@
 
 import {useCustomRouter} from "shared/routes/useCustomRouter";
 
-const { currentRouteData, navigateTo } = useCustomRouter()
+const { currentRouteData, currentRoute, navigateTo } = useCustomRouter()
 </script>
 
 <template>
@@ -15,6 +15,13 @@ const { currentRouteData, navigateTo } = useCustomRouter()
     back
   </button>
   <div class="ww-base-header__title">{{ currentRouteData.meta.title }}</div>
+  <button
+    v-if="currentRoute === 'main'"
+    type="button"
+    @click="navigateTo('edit')"
+  >
+    edit
+  </button>
 </div>
 </template>
 
