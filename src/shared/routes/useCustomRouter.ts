@@ -1,7 +1,8 @@
-import {ref} from "vue";
-import {RouteName} from "shared/routes/routes";
+import {computed, ref} from "vue";
+import {appRoutes, RouteName} from "shared/routes/routes";
 
 const currentRoute = ref<RouteName>('main')
+const currentRouteData = computed(() => appRoutes[currentRoute.value]);
 
 export const useCustomRouter = () => {
   const navigateTo = (routeName: RouteName) => {
@@ -10,6 +11,7 @@ export const useCustomRouter = () => {
 
   return {
     currentRoute,
+    currentRouteData,
     navigateTo,
   }
 }
