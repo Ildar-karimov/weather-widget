@@ -13,6 +13,7 @@ export default function buildConfig(options: BuildOptions): webpack.Configuratio
     entry: paths.entry,
     output: {
       filename: 'weather-widget.js',
+      chunkFilename: '[name].js',
       path: paths.dist,
       clean: true,
     },
