@@ -10,9 +10,11 @@
     "@babel/core": "^7.28.5",
     "@babel/preset-env": "^7.28.5",
     "@babel/preset-typescript": "^7.28.5",
+    "@types/dotenv-webpack": "^7.0.8",
     "@types/node": "^24.10.1",
     "babel-loader": "^10.0.0",
     "css-loader": "^7.1.2",
+    "dotenv-webpack": "^8.1.1",
     "html-webpack-plugin": "^5.6.5",
     "sass": "^1.94.2",
     "sass-loader": "^16.0.6",
@@ -26,6 +28,7 @@
     "webpack-dev-server": "^5.2.2"
   },
   "dependencies": {
+    "axios": "^1.13.2",
     "vue": "^3.5.24"
   }
 }
