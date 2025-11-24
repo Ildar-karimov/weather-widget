@@ -6,7 +6,7 @@ const { currentRouteData, navigateTo } = useCustomRouter()
 </script>
 
 <template>
-<div class="base-header">
+<div class="ww-base-header">
   <button
     v-if="currentRouteData.meta.backPage"
     type="button"
@@ -14,12 +14,12 @@ const { currentRouteData, navigateTo } = useCustomRouter()
   >
     back
   </button>
-  <div class="base-header__title">{{ currentRouteData.meta.title }}</div>
+  <div class="ww-base-header__title">{{ currentRouteData.meta.title }}</div>
 </div>
 </template>
 
 <style scoped lang="scss">
-.base-header {
+.ww-base-header {
   display: grid;
   grid-template-columns: 45px 1fr 45px;
   align-items: center;

@@ -3,17 +3,20 @@
 </script>
 
 <template>
-  <div class="base-footer">
+  <div class="ww-base-footer">
     github: Ildar-karimov
   </div>
 </template>
 
 <style scoped>
-.base-footer {
+.ww-base-footer {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4px;
+
+  font-size: 14px;
+  line-height: 18px;
 
   background-color: var(--ww-bg-secondary);
 }
