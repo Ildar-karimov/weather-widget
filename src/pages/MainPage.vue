@@ -13,8 +13,8 @@ onMounted(async () => {
 
     const weatherData = await getWeatherByCoord(currentCoordinates.value.lat, currentCoordinates.value.lon);
     addLocation({
-      lat: weatherData.coord.lat,
-      lon: weatherData.coord.lon,
+      lat: Number(weatherData.coord.lat.toFixed(3)),
+      lon: Number(weatherData.coord.lat.toFixed(3)),
       name: weatherData.name,
       country: weatherData.sys.country,
     });
@@ -28,6 +28,24 @@ onMounted(async () => {
     v-for="location in savedLocations"
     :key="location.lat + location.lon"
     :place-data="location"
+    class="ww-main-page__weather-block"
   />
 </div>
 </template>
+
+<style scoped lang="scss">
+.ww-main-page {
+  &__weather-block {
+    margin-top: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+    padding-bottom: 14px;
+
+    &:not(:first-child) {
+      padding-top: 12px;
+
+      border-top: 1px solid var(--ww-bg-secondary);
+    }
+  }
+}
+</style>
