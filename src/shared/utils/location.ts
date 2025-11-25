@@ -1,12 +1,14 @@
 import {ICoordinates} from "shared/types";
 
+export const getShortCoordinate = (latOrLon: number) => Number(latOrLon.toFixed(3))
+
 export const getCurrentCoordinates = (): Promise<ICoordinates> => {
   return new Promise((resolve, reject) => {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         resolve({
-          lat: Number(position.coords.latitude.toFixed(3)),
-          lon: Number(position.coords.longitude.toFixed(3)),
+          lat: getShortCoordinate(position.coords.latitude),
+          lon: getShortCoordinate(position.coords.longitude),
         });
       },
       (error) => {

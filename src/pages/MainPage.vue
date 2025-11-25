@@ -13,8 +13,8 @@ onMounted(async () => {
 
     const weatherData = await getWeatherByCoord(currentCoordinates.value.lat, currentCoordinates.value.lon);
     addLocation({
-      lat: Number(weatherData.coord.lat.toFixed(3)),
-      lon: Number(weatherData.coord.lat.toFixed(3)),
+      lat: weatherData.coord.lat,
+      lon: weatherData.coord.lat,
       name: weatherData.name,
       country: weatherData.sys.country,
     });

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {LocationDrag, useLocationStore} from "entities/location";
 import { Draggable } from "shared/lib/draggable";
+import {AddLocation} from "features/AddLocation";
 
 const dragCssClass = 'ww-location-drag-el';
 
@@ -24,6 +25,8 @@ const { savedLocations } = useLocationStore();
       :drag-css-class="dragCssClass"
     />
   </Draggable>
+
+  <AddLocation />
 </div>
 </template>
 
@@ -35,8 +38,6 @@ const { savedLocations } = useLocationStore();
 
 <style scoped lang="scss">
 .ww-edit-page {
-  min-height: 200px;
-
   &__drag-list {
     display: flex;
     flex-direction: column;

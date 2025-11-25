@@ -1,19 +1,24 @@
 import {ref} from "vue";
 import {useLocalStorage} from "@vueuse/core";
 import {ICoordinates, IGeoShortData} from "shared/types";
-import {getCurrentCoordinates} from "shared/utils/location";
+import {getCurrentCoordinates, getShortCoordinate} from "shared/utils/location";
 
 const currentCoordinates = ref<ICoordinates>();
 const savedLocations = useLocalStorage<IGeoShortData[]>('weatherWidget.locations', []);
 
 const checkHasLocation = (coordinates: ICoordinates) => {
-  return savedLocations.value.some((location) => location.lon === coordinates.lon && location.lat === coordinates.lat);
+  return savedLocations.value.some((location) =>
+    location.lon === getShortCoordinate(coordinates.lon) && location.lat === getShortCoordinate(coordinates.lat));
 };
 
 const addLocation = (location: IGeoShortData) => {
   if (checkHasLocation(location)) return;
 
-  savedLocations.value.push(location);
+  savedLocations.value.push({
+    ...location,
+    lat: getShortCoordinate(location.lat),
+    lon: getShortCoordinate(location.lat),
+  });
 }
 
 const removeLocation = (index: number) => {
