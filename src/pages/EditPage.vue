@@ -1,12 +1,46 @@
 <script setup lang="ts">
+import {LocationDrag, useLocationStore} from "entities/location";
+import { Draggable } from "shared/lib/draggable";
+
+const dragCssClass = 'ww-location-drag-el';
+
+const { savedLocations } = useLocationStore();
 </script>
 
 <template>
-<div>
-  edit
+<div class="ww-edit-page">
+  <Draggable
+    v-model="savedLocations"
+    class="ww-edit-page__drag-list"
+    :handle="'.' + dragCssClass"
+    :animation="200"
+    ghost-class="ww-drag-ghost-el"
+  >
+    <LocationDrag
+      v-for="(location, index) in savedLocations"
+      :key="location.lat + location.lon"
+      :location="location"
+      :index="index"
+      :drag-css-class="dragCssClass"
+    />
+  </Draggable>
 </div>
 </template>
 
-<style scoped>
+<style>
+.ww-drag-ghost-el {
+  opacity: 0;
+}
+</style>
 
+<style scoped lang="scss">
+.ww-edit-page {
+  min-height: 200px;
+
+  &__drag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
 </style>
