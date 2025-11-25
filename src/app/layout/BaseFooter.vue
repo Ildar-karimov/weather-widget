@@ -13,10 +13,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
 
-  font-size: 14px;
-  line-height: 18px;
+  font-size: 10px;
+  line-height: 14px;
 
   background-color: var(--ww-bg-secondary);
 }
