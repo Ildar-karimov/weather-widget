@@ -15,7 +15,7 @@ export default function buildConfig(options: BuildOptions): webpack.Configuratio
       filename: 'weather-widget.js',
       chunkFilename: '[name].js',
       path: options.isDocs ? paths.docs : paths.dist,
-      publicPath: options.isDocs ? '/weather-widget/' : undefined,
+      publicPath: options.isDocs ? 'https://ildar-karimov.github.io/weather-widget/' : undefined,
       clean: true,
     },
     plugins: buildPlugins(options),
