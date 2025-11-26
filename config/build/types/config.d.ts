@@ -3,6 +3,7 @@ export type BuildMode = 'production' | 'development';
 export interface BuildEnv {
   mode: BuildMode;
   port: number;
+  isDocs?: boolean;
 }
 
 export interface BuildPaths {
@@ -10,6 +11,7 @@ export interface BuildPaths {
   dist: string;
   html: string;
   src: string;
+  docs: string;
 }
 
 
@@ -18,4 +20,5 @@ export interface BuildOptions {
   paths: BuildPaths;
   isDev: boolean;
   port?: number;
+  isDocs: boolean;
 }

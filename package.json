@@ -2,6 +2,7 @@
   "name": "weather-widget",
   "scripts": {
     "build:prod": "webpack --env mode=production",
+    "build:docs": "webpack --env mode=production --env isDocs=1",
     "build:dev": "webpack --env mode=development",
     "serve": "webpack serve"
   },
