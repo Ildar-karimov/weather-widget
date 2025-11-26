@@ -20,6 +20,8 @@ const { currentRouteData } = useCustomRouter()
   flex-direction: column;
   height: 100%;
   width: 100%;
+  min-height: 200px;
+  min-width: 250px;
 
   color: var(--ww-color-txt-main);
 
