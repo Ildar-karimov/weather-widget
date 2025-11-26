@@ -1,27 +1,26 @@
 <script setup lang="ts">
 
 import {useCustomRouter} from "shared/routes/useCustomRouter";
+import UiButton from "shared/ui/uiButton/UiButton.vue";
 
 const { currentRouteData, currentRoute, navigateTo } = useCustomRouter()
 </script>
 
 <template>
 <div class="ww-base-header">
-  <button
+  <UiButton
     v-if="currentRouteData.meta.backPage"
-    type="button"
     @click="navigateTo(currentRouteData.meta.backPage)"
   >
-    back
-  </button>
+    <i class="ww-icon ww-icon--back" />
+  </UiButton>
   <div class="ww-base-header__title">{{ currentRouteData.meta.title }}</div>
-  <button
+  <UiButton
     v-if="currentRoute === 'main'"
-    type="button"
     @click="navigateTo('edit')"
   >
-    edit
-  </button>
+    <i class="ww-icon ww-icon--settings" />
+  </UiButton>
 </div>
 </template>
 

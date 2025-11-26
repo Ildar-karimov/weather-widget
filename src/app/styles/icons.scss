@@ -1,0 +1,23 @@
+.ww-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+
+  $icons: (
+    back: "shevronLeft",
+    settings: "settings",
+    trash: "trash",
+    burger: "burger",
+  );
+
+  @each $name, $fileName in $icons {
+    &--#{$name} {
+      mask-image: url("@/shared/assets/icons/#{$fileName}.svg");
+    }
+  }
+}

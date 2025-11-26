@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {IGeoShortData} from "shared/types";
 import {useLocationStore} from "entities/location";
+import UiButton from "shared/ui/uiButton/UiButton.vue";
 
 interface IProps {
   location: IGeoShortData,
@@ -15,23 +16,21 @@ const { removeLocation } = useLocationStore();
 
 <template>
   <div class="ww-location-drag">
-    <button
-      type="button"
+    <UiButton
       class="ww-location-drag__burger"
       :class="dragCssClass"
     >
-      ⋮⋮
-    </button>
+      <i class="ww-icon ww-icon--burger" />
+    </UiButton>
     <div class="ww-location-drag__name">
       {{ location.name }}, {{ location.country }}
     </div>
-    <button
-      type="button"
+    <UiButton
       class="ww-location-drag__delete"
       @click="removeLocation(index)"
     >
-      delete
-    </button>
+      <i class="ww-icon ww-icon--trash" />
+    </UiButton>
   </div>
 </template>
 
@@ -51,6 +50,8 @@ const { removeLocation } = useLocationStore();
 
   &__delete {
     margin-left: auto;
+
+    color: var(--ww-color-txt-error);
   }
 }
 </style>
