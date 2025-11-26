@@ -17,7 +17,7 @@ const addLocation = (location: IGeoShortData) => {
   savedLocations.value.push({
     ...location,
     lat: getShortCoordinate(location.lat),
-    lon: getShortCoordinate(location.lat),
+    lon: getShortCoordinate(location.lon),
   });
 }
 
